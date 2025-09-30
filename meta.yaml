@@ -1,0 +1,76 @@
+# This file created by conda-build 3.28.4
+# meta.yaml template originally from:
+# C:\b\abs_54x5a212_c\clone\recipe, last modified Thu Feb  1 00:09:11 2024
+# ------------------------------------------------
+
+package:
+  name: aws-c-auth
+  version: 0.6.19
+source:
+  sha256: 2b6b05e046227f87c39d0dd821759273c80e864689dfb36bbc64bed86dc8336f
+  url: https://github.com/awslabs/aws-c-auth/archive/v0.6.19.tar.gz
+build:
+  number: '0'
+  run_exports:
+    - aws-c-auth >=0.6.19,<0.6.20.0a0
+  string: h2bbff1b_0
+requirements:
+  build:
+    - bzip2 1.0.8 he774522_0
+    - cmake 3.26.4 h693b641_0
+    - libuv 1.44.2 h2bbff1b_0
+    - lz4-c 1.9.4 h2bbff1b_0
+    - ninja-base 1.10.2 h6d14046_5
+    - vc 14.2 h21ff451_1
+    - vs2015_runtime 14.27.29016 h5e58377_2
+    - vs2017_win-64 19.16.27032.1 hb4161e2_3
+    - vswhere 2.8.4 haa95532_0
+    - xz 5.4.5 h8cc25b3_0
+    - zlib 1.2.13 h8cc25b3_0
+    - zstd 1.5.5 hd43e919_0
+  host:
+    - aws-c-cal 0.5.20 h2bbff1b_0
+    - aws-c-common 0.8.5 h2bbff1b_0
+    - aws-c-compression 0.2.16 h2bbff1b_0
+    - aws-c-http 0.6.25 h2bbff1b_0
+    - aws-c-io 0.13.10 h2bbff1b_0
+    - aws-c-sdkutils 0.1.6 h2bbff1b_0
+    - vc 14.2 h21ff451_1
+    - vs2015_runtime 14.27.29016 h5e58377_2
+  run:
+    - aws-c-cal >=0.5.20,<0.5.21.0a0
+    - aws-c-common >=0.8.5,<0.8.6.0a0
+    - aws-c-http >=0.6.25,<0.6.26.0a0
+    - aws-c-io >=0.13.10,<0.13.11.0a0
+    - aws-c-sdkutils >=0.1.6,<0.1.7.0a0
+    - vc >=14.1,<15.0a0
+    - vs2015_runtime >=14.16.27012,<15.0a0
+test:
+  commands:
+    - if not exist %LIBRARY_INC%\\aws\\auth\\auth.h exit 1
+    - if not exist %PREFIX%\\Library\\bin\\aws-c-auth.dll exit 1
+about:
+  description: 'C99 library implementation of AWS client-side authentication: standard
+    credentials providers and signing.
+
+    From a cryptographic perspective, only functions with the suffix "_constant_time"
+    should be considered constant time.
+
+    '
+  dev_url: https://github.com/awslabs/aws-c-auth
+  doc_url: https://github.com/awslabs/aws-c-auth
+  home: https://github.com/awslabs/aws-c-auth
+  license: Apache-2.0
+  license_family: Apache
+  license_file: LICENSE
+  summary: 'C99 library implementation of AWS client-side authentication: standard
+    credentials providers and signing.'
+extra:
+  copy_test_source_files: true
+  final: true
+  flow_run_id: 54303f1c-f9bd-4fad-b6f0-561a5911b6b1
+  recipe-maintainers:
+    - conda-forge/aws-sdk-cpp
+    - xhochy
+  remote_url: git@github.com:AnacondaRecipes/aws-c-auth-feedstock.git
+  sha: 1b30d8500c226f0067d281f0aac2ed3bb95d6650
